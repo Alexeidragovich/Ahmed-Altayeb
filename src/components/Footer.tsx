@@ -1,0 +1,1 @@
+export default function Footer(){return <footer className="border-t border-white/10 py-8 text-center font-mono text-sm text-ink/60"><a href="/blog" className="mb-2 block hover:text-cyan">Blog</a>Built securely. No trackers. No cookies.</footer>}
