@@ -1,12 +1,15 @@
 "use client";
 import { useEffect, useState } from "react";
-import { LogOut, BarChart3, FolderGit2, FileText, Settings as Cog } from "lucide-react";
+import { LogOut, BarChart3, FolderGit2, FileText, Settings as Cog, Wrench } from "lucide-react";
 import { admin } from "@/lib/admin";
+import ImageField from "@/components/ImageField";
 import Crud, { type Field } from "@/components/Crud";
 /* eslint-disable @typescript-eslint/no-explicit-any */
-const PF:Field[]=[{k:"title",label:"Title",type:"text",required:true},{k:"description",label:"Description",type:"area",required:true},{k:"category",label:"Category",type:"text"},{k:"tech_stack",label:"Tech stack",type:"list"},{k:"github_link",label:"GitHub link",type:"text"},{k:"live_link",label:"Live link",type:"text"},{k:"is_case_study",label:"Link to the case study page",type:"bool"}];
-const BF:Field[]=[{k:"title",label:"Title",type:"text",required:true},{k:"slug",label:"Slug (url-friendly, unique)",type:"text",required:true},{k:"excerpt",label:"Excerpt",type:"text"},{k:"content",label:"Content (blank line = new paragraph)",type:"area",required:true},{k:"published",label:"Published",type:"bool"}];
-const SF:[string,string][]=[["site_name","Site name"],["tagline","Tagline"],["contact_email","Contact email"],["whatsapp","WhatsApp number (digits only, with country code)"],["cv_url","CV link"]];
+const PF:Field[]=[{k:"title",label:"Title",type:"text",required:true},{k:"description",label:"Description",type:"area",required:true},{k:"category",label:"Category",type:"text"},{k:"tech_stack",label:"Tech stack",type:"list"},{k:"image_url",label:"Cover image",type:"image"},{k:"github_link",label:"GitHub link",type:"text"},{k:"live_link",label:"Live link",type:"text"},{k:"is_case_study",label:"Link to the case study page",type:"bool"}];
+const BF:Field[]=[{k:"title",label:"Title",type:"text",required:true},{k:"slug",label:"Slug (url-friendly, unique)",type:"text",required:true},{k:"excerpt",label:"Excerpt",type:"text"},{k:"cover_url",label:"Cover image",type:"image"},{k:"content",label:"Content (blank line = new paragraph)",type:"area",required:true},{k:"published",label:"Published",type:"bool"}];
+const KF:Field[]=[{k:"name",label:"Name",type:"text",required:true},{k:"level",label:"Level 0-100 (used for skill bars only)",type:"num"},{k:"kind",label:"Show as",type:"select",options:["skill","tool"]}];
+const SF:[string,string,string][]=[["site_name","Site name","text"],["tagline","Tagline","text"],["bio","Short bio (shown in the hero)","text"],["about","About me (blank line = new paragraph)","area"],["avatar_url","Profile picture","image"],["contact_email","Contact email","text"],["whatsapp","WhatsApp number (digits only, with country code)","text"],["cv_url","CV link","text"]];
+const SI="w-full rounded border border-white/15 bg-panel px-3 py-2 text-sm focus:border-accent";
 const count=async(t:string)=>(await admin.from(t).select("*",{count:"exact",head:true})).count??0;
 function Stats(){
   const [s,setS]=useState<any>(null);
@@ -33,10 +36,10 @@ function SettingsForm(){
   useEffect(()=>{admin.from("settings").select("*").eq("id",1).maybeSingle().then(({data})=>setV(data??{}))},[]);
   async function save(e:React.FormEvent<HTMLFormElement>){e.preventDefault();const d=new FormData(e.currentTarget);const b:any={id:1};SF.forEach(([k])=>b[k]=String(d.get(k)??"").trim()||null);const {error}=await admin.from("settings").upsert(b);setMsg(error?error.message:"Saved. The site updates within a minute.")}
   if(!v) return <p className="font-mono text-sm">Loading...</p>;
-  return(<form onSubmit={save} className="space-y-3">{SF.map(([k,l])=>(<label key={k} className="block text-sm">{l}<input name={k} defaultValue={v[k]??""} className="w-full rounded border border-white/15 bg-panel px-3 py-2 text-sm focus:border-accent"/></label>))}
+  return(<form onSubmit={save} className="space-y-3">{SF.map(([k,l,t])=>(<label key={k} className="block text-sm">{l}{t==="image"?<ImageField name={k} initial={v[k]}/>:t==="area"?<textarea name={k} rows={6} defaultValue={v[k]??""} className={SI}/>:<input name={k} defaultValue={v[k]??""} className={SI}/>}</label>))}
     <button className="btn btn-primary">Save settings</button><p role="status" className="font-mono text-sm text-accent">{msg}</p></form>);
 }
-const TABS=[["stats","Statistics",BarChart3],["projects","Projects",FolderGit2],["posts","Blog posts",FileText],["settings","Settings",Cog]] as const;
+const TABS=[["stats","Statistics",BarChart3],["projects","Projects",FolderGit2],["posts","Blog posts",FileText],["skills","Skills",Wrench],["settings","Settings",Cog]] as const;
 export default function Admin(){
   const [ready,setReady]=useState(false); const [ok,setOk]=useState(false); const [tab,setTab]=useState("stats"); const [err,setErr]=useState("");
   useEffect(()=>{admin.auth.getSession().then(({data})=>{setOk(!!data.session);setReady(true)}); const {data:l}=admin.auth.onAuthStateChange((_e,s)=>setOk(!!s)); return()=>l.subscription.unsubscribe()},[]);
@@ -49,5 +52,5 @@ export default function Admin(){
   return(<main className="mx-auto max-w-4xl px-5 py-10"><div className="flex items-center justify-between"><h1 className="font-mono text-2xl text-white">Dashboard</h1>
     <button className="btn btn-ghost" onClick={()=>admin.auth.signOut()}><LogOut size={16}/>Log out</button></div>
     <nav className="mt-6 flex flex-wrap gap-2" aria-label="Admin sections">{TABS.map(([k,l,I])=>(<button key={k} onClick={()=>setTab(k)} aria-current={tab===k} className={`btn ${tab===k?"btn-primary":"btn-ghost"}`}><I size={16}/>{l}</button>))}</nav>
-    <div className="mt-8">{tab==="stats"&&<Stats/>}{tab==="projects"&&<Crud table="projects" fields={PF}/>}{tab==="posts"&&<Crud table="posts" fields={BF}/>}{tab==="settings"&&<SettingsForm/>}</div></main>);
+    <div className="mt-8">{tab==="stats"&&<Stats/>}{tab==="projects"&&<Crud table="projects" fields={PF}/>}{tab==="posts"&&<Crud table="posts" fields={BF}/>}{tab==="skills"&&<Crud table="skills" fields={KF}/>}{tab==="settings"&&<SettingsForm/>}</div></main>);
 }

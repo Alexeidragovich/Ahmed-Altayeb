@@ -11,6 +11,8 @@ export default async function Projects(){
     {error||!projects.length ? <p className="mt-8 rounded border border-white/10 bg-panel p-5 font-mono text-sm text-ink/70">No projects loaded. Check your Supabase keys and run supabase/schema.sql.</p> :
     <div className="mt-8 grid gap-5 md:grid-cols-2">{projects.map(p=>(
       <article key={p.id} className="flex flex-col rounded-lg border border-white/10 bg-panel p-6 transition-colors hover:border-accent/50">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        {p.image_url&&<img src={p.image_url} alt={p.title} className="mb-4 h-40 w-full rounded object-cover"/>}
         <p className="font-mono text-xs text-cyan">{p.category}{p.is_case_study&&" - confidential"}</p>
         <h3 className="mt-2 text-lg font-semibold text-white">{p.title}</h3>
         <p className="mt-3 flex-1 text-sm text-ink/75">{p.description}</p>

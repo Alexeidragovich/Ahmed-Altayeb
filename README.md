@@ -23,3 +23,6 @@ Next.js 14 (App Router), TypeScript, Tailwind, Supabase, Framer Motion.
 1. Run `supabase/admin.sql` after `schema.sql`.
 2. Supabase > Authentication > Users > Add user (your email + password), then disable public sign-ups.
 3. Open `/admin` and log in. Manage statistics, projects, blog posts and settings there.
+
+## Update: bio, images, skills
+Run `supabase/v2.sql` once in the SQL Editor. Then in /admin use Settings (bio, About me, profile picture), Skills (add, edit, delete), and the cover image field on projects and posts.
