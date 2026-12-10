@@ -26,3 +26,8 @@ Next.js 14 (App Router), TypeScript, Tailwind, Supabase, Framer Motion.
 
 ## Update: bio, images, skills
 Run `supabase/v2.sql` once in the SQL Editor. Then in /admin use Settings (bio, About me, profile picture), Skills (add, edit, delete), and the cover image field on projects and posts.
+
+## Update: navbar, security.txt, email alerts
+1. Run `supabase/v3.sql`.
+2. Create a free key at resend.com (sign up with the same email as NOTIFY_EMAIL), then add RESEND_API_KEY and NOTIFY_EMAIL in Vercel and redeploy.
+3. Check /security and /.well-known/security.txt after deploying.

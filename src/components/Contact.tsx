@@ -1,7 +1,6 @@
 "use client";
 import { useState } from "react";
 import { Github, Linkedin, Mail, MessageCircle, Send } from "lucide-react";
-import { supabase } from "@/lib/supabase";
 import Reveal from "./Reveal";
 export default function Contact({EMAIL,WA}:{EMAIL?:string|null;WA?:string|null}){
   const [state,setState]=useState<"idle"|"sending"|"ok"|"err">("idle");
@@ -9,8 +8,7 @@ export default function Contact({EMAIL,WA}:{EMAIL?:string|null;WA?:string|null})
     e.preventDefault(); const f=e.currentTarget; const d=new FormData(f);
     if(d.get("website")) return; // honeypot
     setState("sending");
-    const {error}=await supabase.from("messages").insert({name:String(d.get("name")).trim(),email:String(d.get("email")).trim(),message:String(d.get("message")).trim()});
-    if(error){setState("err")} else {setState("ok"); f.reset()}
+    try{const r=await fetch("/api/contact",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:String(d.get("name")),email:String(d.get("email")),message:String(d.get("message"))})});if(r.ok){setState("ok");f.reset()}else{setState("err")}}catch{setState("err")}
   }
   const field="w-full rounded border border-white/15 bg-panel px-3 py-2.5 text-sm focus:border-accent";
   return(<section id="contact" className="mx-auto max-w-6xl px-5 py-20"><Reveal>
