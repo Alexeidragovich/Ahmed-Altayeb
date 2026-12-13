@@ -31,3 +31,8 @@ Run `supabase/v2.sql` once in the SQL Editor. Then in /admin use Settings (bio, 
 1. Run `supabase/v3.sql`.
 2. Create a free key at resend.com (sign up with the same email as NOTIFY_EMAIL), then add RESEND_API_KEY and NOTIFY_EMAIL in Vercel and redeploy.
 3. Check /security and /.well-known/security.txt after deploying.
+
+## Update: Arabic version
+1. Run `supabase/v4.sql`.
+2. The Arabic site lives at `/ar` (home, blog, posts). Fill the "(Arabic)" fields in /admin. Empty fields fall back to built-in Arabic text, or to English for projects and posts.
+3. The case study and /security pages are English only.

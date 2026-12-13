@@ -24,11 +24,11 @@ export default function Crud({ table, fields }:{ table:string; fields:Field[] })
       <button className="btn btn-primary" onClick={()=>{setMsg("");setEdit({})}}><Plus size={16}/>New</button></div>
     {edit && <form key={edit.id??"new"} onSubmit={save} className="mt-4 space-y-3 rounded-lg border border-accent/40 bg-panel p-5">
       {fields.map(f=>(<label key={f.k} className="block text-sm">{f.type==="bool"?null:f.label}
-        {f.type==="area" ? <textarea name={f.k} rows={7} required={f.required} defaultValue={edit[f.k]??""} className={inp}/>
+        {f.type==="area" ? <textarea name={f.k} dir={f.k.endsWith("_ar")?"rtl":"auto"} rows={7} required={f.required} defaultValue={edit[f.k]??""} className={inp}/>
         : f.type==="image" ? <ImageField name={f.k} initial={edit[f.k]}/>
         : f.type==="select" ? <select name={f.k} defaultValue={edit[f.k]??f.options?.[0]} className={inp}>{f.options?.map(o=><option key={o}>{o}</option>)}</select>
         : f.type==="bool" ? <span className="flex items-center gap-2"><input type="checkbox" name={f.k} defaultChecked={!!edit[f.k]}/>{f.label}</span>
-        : <input name={f.k} type={f.type==="num"?"number":"text"} required={f.required} defaultValue={f.type==="list"?(edit[f.k]??[]).join(", "):(edit[f.k]??"")} placeholder={f.type==="list"?"comma, separated":""} className={inp}/>}</label>))}
+        : <input name={f.k} dir={f.k.endsWith("_ar")?"rtl":"auto"} type={f.type==="num"?"number":"text"} required={f.required} defaultValue={f.type==="list"?(edit[f.k]??[]).join(", "):(edit[f.k]??"")} placeholder={f.type==="list"?"comma, separated":""} className={inp}/>}</label>))}
       <div className="flex gap-3"><button className="btn btn-primary"><Save size={16}/>Save</button><button type="button" className="btn btn-ghost" onClick={()=>setEdit(null)}><X size={16}/>Cancel</button></div>
     </form>}
     <ul className="mt-4 space-y-2">{rows.map(r=>(<li key={r.id} className="flex items-center justify-between gap-3 rounded border border-white/10 bg-panel px-4 py-3">
